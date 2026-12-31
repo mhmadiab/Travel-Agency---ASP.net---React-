@@ -1,0 +1,122 @@
+@backend_HostAddress = http://localhost:5190
+
+### All customers
+GET {{backend_HostAddress}}/api/Customer
+
+### One customer
+GET {{backend_HostAddress}}/api/Customer/4
+
+### Missing customer (404)
+GET {{backend_HostAddress}}/api/Customer/99
+
+### Forecast
+GET {{backend_HostAddress}}/weatherforecast/
+
+### Forecast by date
+GET {{backend_HostAddress}}/weatherforecast/GetWeatherForecastByDate?date=2026-12-29
+
+### Register customer with both contact methods
+POST {{backend_HostAddress}}/api/Customer
+Content-Type: application/json
+
+{
+    "fullName": "Ahmad Ali",
+    "email": "ahmad@example.com",
+    "phoneNumber": "+962790000000"
+}
+
+### Register customer with email only
+POST {{backend_HostAddress}}/api/Customer
+Content-Type: application/json
+
+{
+    "fullName": "Sara Ahmad",
+    "email": "sara@example.com"
+}
+
+### Register customer with phone only
+POST {{backend_HostAddress}}/api/Customer
+Content-Type: application/json
+
+{
+    "fullName": "Omar Khaled",
+    "phoneNumber": "+962780000000"
+}
+
+### Invalid customer - missing contact information
+POST {{backend_HostAddress}}/api/Customer
+Content-Type: application/json
+
+{
+    "fullName": "Invalid Customer"
+}
+
+### Invalid customer - incorrect email
+POST {{backend_HostAddress}}/api/Customer
+Content-Type: application/json
+
+{
+    "fullName": "Invalid Email",
+    "email": "invalid-email"
+}
+
+
+### Update existing customer
+PUT {{backend_HostAddress}}/api/Customer/1
+Content-Type: application/json
+
+{
+    "fullName": "John Updated",
+    "email": "john@example.com",
+    "phoneNumber": "+962790000000"
+}
+
+### Verify updated customer
+GET {{backend_HostAddress}}/api/Customer/1
+
+### Update nonexistent customer
+PUT {{backend_HostAddress}}/api/Customer/999
+Content-Type: application/json
+
+{
+    "fullName": "Unknown Customer",
+    "email": "unknown@example.com"
+}
+
+### Invalid update
+PUT {{backend_HostAddress}}/api/Customer/1
+Content-Type: application/json
+
+{
+    "fullName": "John Updated"
+}
+
+### Update and remove phone number
+PUT {{backend_HostAddress}}/api/Customer/1
+Content-Type: application/json
+
+{
+    "fullName": "John Updated",
+    "email": "john@example.com"
+}
+
+### Delete customer
+DELETE {{backend_HostAddress}}/api/Customer/2
+
+### Retrieve deleted customer
+GET {{backend_HostAddress}}/api/Customer/2
+
+### Retrieve active customers
+GET {{backend_HostAddress}}/api/Customer
+
+### Delete customer again
+DELETE {{backend_HostAddress}}/api/Customer/2
+
+### Attempt to update deleted customer
+PUT {{backend_HostAddress}}/api/Customer/2
+Content-Type: application/json
+
+{
+    "fullName": "Jane Updated",
+    "email": "jane@example.com"
+}
