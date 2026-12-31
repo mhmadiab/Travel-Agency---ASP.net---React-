@@ -160,3 +160,4 @@ C:\Users\user\AppData\Local\Temp\travel-review-416a1161-388a-447d-bbee-216435b1a
 C:\Users\user\AppData\Local\Temp\travel-review-416a1161-388a-447d-bbee-216435b1af5e\backend.runtimeconfig.json
 C:\Users\user\AppData\Local\Temp\travel-review-416a1161-388a-447d-bbee-216435b1af5e\backend.dll
 C:\Users\user\AppData\Local\Temp\travel-review-416a1161-388a-447d-bbee-216435b1af5e\backend.pdb
+C:\Users\user\Desktop\TravelAgency\backend\obj\Debug\net10.0\backend.sourcelink.json
